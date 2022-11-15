@@ -8,4 +8,5 @@ Es una plataforma digital que tiene la finalidad de brindar una mayor facilidad 
 
 ## Configuración de la base de datos
 
+## Leaves de acceso a la base de datos
 
