@@ -4,3 +4,4 @@
 * Llaves de acceso a la base de datos
 
 ## ¿Qué es Firebase?
+Es una plataforma digital que tiene la finalidad de brindar una mayor facilidad a los usuarios para el desarrollo de aplicaciones móviles o web de forma eficiente. A su vez, tiene como objetivo mejorar el rendimiento de las aplicaciones a través de sus diversos módulos. En nuestro caso, decidimos emplear esta aplicación, ya que nos brinda la oportunidad de disponer de una base de datos e tiempo real, lo cual es de gran utilidad, ya que podemos monitorear el desempeño de nuestros sensores de manera constante. 
