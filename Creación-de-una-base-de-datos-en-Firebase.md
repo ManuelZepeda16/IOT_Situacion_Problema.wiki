@@ -25,6 +25,10 @@ Cuando hayamos seleccionado la opción de ***Realtime Database*** tendremos que 
 Una vez hayamos realizado esto se nos desplegara un menú que nos permitirá seleccionar una zona que corresponderá al servidor donde se almacenará la base de datos. Tendremos que seleccionar la opción de Estados Unidos ya que es la zona más cercana a nuestra localidad. Después de esto, es importante que también seleccionemos la opción de ***Modo de prueba***, ya que estaremos trabajo de forma local. 
 <img width="817" alt="Screenshot 2022-11-16 at 11 44 25" src="https://user-images.githubusercontent.com/118290138/202255255-60682b88-91ca-4ae6-8409-5e17b609b949.png">
 
+Después de haber creado nuestra base de datos, tendremos que modificar los permisos de la base de datos para que cualquier usuario pueda leer o escribir en nuestra base de datos. Para ello tendremos que acceder a la sección de **Reglas** y cambiar los números después de las palabras *read* y *write* por un ***True***.  Posterior a esto simplemente le damos en ***Publicar***. 
+<img width="1367" alt="Screenshot 2022-11-16 at 11 57 12" src="https://user-images.githubusercontent.com/118290138/202257117-0e433945-c786-44ed-9364-a9fba815a0df.png">
+
+
  
 
 ## Llaves de acceso a la base de datos
