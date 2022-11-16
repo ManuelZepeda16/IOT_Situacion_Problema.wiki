@@ -6,7 +6,17 @@
 ## ¿Qué es Firebase?
 Es una plataforma digital que tiene la finalidad de brindar una mayor facilidad a los usuarios para el desarrollo de aplicaciones móviles o web de forma eficiente. A su vez, [Firebase](https://firebase.google.com) tiene como objetivo mejorar el rendimiento de las aplicaciones a través de sus diversos módulos. En nuestro caso, decidimos emplear esta aplicación, ya que nos brinda la oportunidad de disponer de una base de datos e tiempo real, lo cual es de gran utilidad, ya que podemos monitorear el desempeño de nuestros sensores de manera constante.
 
+
 ## Configuración de la base de datos
+Lo primero que tenemos que hacer una vez nos encontremos en la página principal de Firebase es iniciar sesión con alguna cuenta y después seleccionar la opción ***Comenzar*** o ***Ir a la consola*** lo cual nos llevará a loa ventana donde podemos gestionar nuestros proyectos. 
+
+<img width="1903" alt="Screenshot 2022-11-16 at 10 53 55" src="https://user-images.githubusercontent.com/118290138/202244230-8a30d313-c334-407b-ac27-9cd923bef4d2.png">
+
+Una vez, nos encontremos dentro del apartado correspondiente a la gestión de proyectos tendremos que seleccionar la opción de ***Agregar un nuevo proyecto***, lo cual nos permitirá crear una nueva base de datos para nuestra aplicación a través de las múltiples herramientas de las que disponemos.
+
+<img width="1700" alt="Screenshot 2022-11-16 at 11 01 25" src="https://user-images.githubusercontent.com/118290138/202245424-119175db-c148-4b7f-b4aa-c9bc8719e47c.png">
+
+Cuando le hayamos dado un nombre válido a nuestro proyecto, podremos acceder a la interfaz principal del mismo, donde seremos capaces de manipular su funcionamiento y configuración con la finalidad de poder recibir información por medio de código en Arduino y Python. 
 
 ## Llaves de acceso a la base de datos
 
