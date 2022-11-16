@@ -19,6 +19,8 @@ Una vez, nos encontremos dentro del apartado correspondiente a la gestión de pr
 Cuando le hayamos dado un nombre válido a nuestro proyecto, podremos acceder a la interfaz principal del mismo, donde seremos capaces de manipular su funcionamiento y configuración con la finalidad de poder recibir información por medio de código en Arduino y Python. No obstante, antes de ello tendremos que crear la base de datos, puesto que lo único que hemos creado hasta el momento es el espacio para el proyecto, para ello tendremos que seleccionar la opción ***Realtime Database***. 
 <img width="1684" alt="Screenshot 2022-11-16 at 11 19 24" src="https://user-images.githubusercontent.com/118290138/202249329-832ceafe-6ed8-43d6-87e3-48f953a1128f.png">
 
+Cuando hayamos seleccionado la opción de ***Realtime Database*** tendremos que proceder a dar click en la sección llamada ***Crear una base de datos***
+<img width="1690" alt="Screenshot 2022-11-16 at 11 36 28" src="https://user-images.githubusercontent.com/118290138/202254199-627ae5ee-5421-4088-ac4b-b6fc1bf5ea9a.png">
 
  
 
