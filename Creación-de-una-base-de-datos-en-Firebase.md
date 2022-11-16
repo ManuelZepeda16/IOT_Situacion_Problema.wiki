@@ -28,7 +28,7 @@ Una vez hayamos realizado esto se nos desplegara un menú que nos permitirá sel
 Después de haber creado nuestra base de datos, tendremos que modificar los permisos de la base de datos para que cualquier usuario pueda leer o escribir en nuestra base de datos. Para ello tendremos que acceder a la sección de **Reglas** y cambiar los números después de las palabras *read* y *write* por un ***True***.  Posterior a esto simplemente le damos en ***Publicar***. 
 <img width="1367" alt="Screenshot 2022-11-16 at 11 57 12" src="https://user-images.githubusercontent.com/118290138/202257117-0e433945-c786-44ed-9364-a9fba815a0df.png">
 
-###Authetication
+### Authetication
 Finalmente tenemos que dar de alta al tipo de usuarios que podrán acceder a la base de datos. En nuestro caso tendremos que seleccionar dos opciones, ***Correo electrónico*** y ***Anónimo***. Esto se debe a que cuando usamos el script de Python, tenemos que acceder a una cuenta de correo electrónico y una contraseña para poder tener el acceso de lectura y publicar dentro de la base de datos. Pero cuando enviamos información desde la placa ESP-32 no tenemos esta opción, por los que tendremos habilitar la opción de acceso de forma anónima.
  
 <img width="1258" alt="Screenshot 2022-11-16 at 12 10 59" src="https://user-images.githubusercontent.com/118290138/202259835-0230242f-10c5-4c77-b065-9db4296e9ee5.png">
