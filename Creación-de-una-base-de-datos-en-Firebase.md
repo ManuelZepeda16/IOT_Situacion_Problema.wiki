@@ -29,11 +29,19 @@ Después de haber creado nuestra base de datos, tendremos que modificar los perm
 <img width="1367" alt="Screenshot 2022-11-16 at 11 57 12" src="https://user-images.githubusercontent.com/118290138/202257117-0e433945-c786-44ed-9364-a9fba815a0df.png">
 
 ### Authetication
-Finalmente tenemos que dar de alta al tipo de usuarios que podrán acceder a la base de datos. En nuestro caso tendremos que seleccionar dos opciones, ***Correo electrónico*** y ***Anónimo***. Esto se debe a que cuando usamos el script de Python, tenemos que acceder a una cuenta de correo electrónico y una contraseña para poder tener el acceso de lectura y publicar dentro de la base de datos. Pero cuando enviamos información desde la placa ESP-32 no tenemos esta opción, por los que tendremos habilitar la opción de acceso de forma anónima.
+Posteriormente, tenemos que dar de alta al tipo de usuarios que podrán acceder a la base de datos. En nuestro caso tendremos que seleccionar dos opciones, ***Correo electrónico*** y ***Anónimo***. Esto se debe a que cuando usamos el script de Python, tenemos que acceder a una cuenta de correo electrónico y una contraseña para poder tener el acceso de lectura y publicar dentro de la base de datos. Pero cuando enviamos información desde la placa ESP-32 no tenemos esta opción, por los que tendremos habilitar la opción de acceso de forma anónima.
  
 <img width="1258" alt="Screenshot 2022-11-16 at 12 10 59" src="https://user-images.githubusercontent.com/118290138/202259835-0230242f-10c5-4c77-b065-9db4296e9ee5.png">
 
-Finalmente dentro de la página principal de nuestro proyecto, tendremos que agregar Firebase a una **App Web**, lo cual puede ser realizado desde la página principal del proyecto, esto con la finalidad de poder acceder a la configuración de la base de datos, ya que será esencial para etapas posteriores del proyecto. 
+Dentro de la página principal de nuestro proyecto, tendremos que agregar Firebase a una **App Web**, lo cual puede ser realizado desde la página principal del proyecto, esto con la finalidad de poder acceder a la configuración de la base de datos, ya que será esencial para etapas posteriores del proyecto. 
+<img width="1802" alt="Screenshot 2022-11-17 at 9 46 36" src="https://user-images.githubusercontent.com/118290138/202492516-bd0ec58f-8647-466f-be47-f8d24894dc35.png">
+
+Posterior a ellos se nos desplegara un menú eu mostrara la configuración de nuestra base de datos, donde no hace falta modificar nada, simplemente hay que seleccionar la opción de ***Ir a la consola***
+<img width="831" alt="Screenshot 2022-11-17 at 9 47 54" src="https://user-images.githubusercontent.com/118290138/202493217-faa73335-8b54-4fda-84bc-30cfb27df91a.png">
+
+Finalmente tenemos nuestra base de datos configurada para los fines prácticos de la presente Situación Problema. 
+
+
 
 
 
