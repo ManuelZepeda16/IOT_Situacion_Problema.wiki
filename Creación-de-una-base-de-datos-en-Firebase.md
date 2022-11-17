@@ -35,7 +35,7 @@ Posteriormente, tenemos que dar de alta al tipo de usuarios que podrán acceder 
 
 ## Laves de acceso a la base de datos
 
-Dentro de la página principal de nuestro proyecto, tendremos que agregar Firebase a una **App Web**, lo cual puede ser realizado desde la página principal del proyecto, esto con la finalidad de poder acceder a la configuración de la base de datos, ya que será esencial para etapas posteriores del proyecto. 
+Dentro de la página principal de nuestro proyecto, tendremos que agregar Firebase a una **App Web**, lo cual puede ser realizado desde la página principal del proyecto, esto con la finalidad de poder acceder a la configuración de la base de datos, ya que será esencial para etapas posteriores del proyecto, puesto que es en esta sección donde se encuentra nuestra ***apiKey*** y la ***URL*** de la base de datos.
 <img width="1802" alt="Screenshot 2022-11-17 at 9 46 36" src="https://user-images.githubusercontent.com/118290138/202492516-bd0ec58f-8647-466f-be47-f8d24894dc35.png">
 
 Posterior a ellos se nos desplegara un menú que mostrara la configuración de nuestra base de datos, donde no hace falta modificar nada, simplemente hay que seleccionar la opción de ***Ir a la consola***
