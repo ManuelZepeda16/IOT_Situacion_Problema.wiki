@@ -42,7 +42,7 @@ db.child("users").push(data1)
 print("Data added to real time database ")
 ```
 
-Una vez ejecutemos el programa podremos nos aparecerá un mensaje de confirmación en nuestra terminal indicándonos que la información se subió exitosamente a la base de datos. Finalmente, podremos verla reflejada dentro de nuestra base de datos de la siguiente manera en la sección de ***Realtime Database***:
+Una vez ejecutemos el programa podremos nos aparecerá un mensaje de confirmación en nuestra terminal indicándonos que la información se subió exitosamente a la base de datos. Finalmente, podremos verla reflejada en la sección de ***Realtime Database***:
 <img width="1808" alt="Screenshot 2022-11-17 at 10 18 13" src="https://user-images.githubusercontent.com/118290138/202499962-1b95c66b-837c-46f5-b249-17081132faa3.png">
 
 
