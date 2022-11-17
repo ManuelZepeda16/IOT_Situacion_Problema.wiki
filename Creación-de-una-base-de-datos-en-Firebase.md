@@ -33,6 +33,8 @@ Posteriormente, tenemos que dar de alta al tipo de usuarios que podrán acceder 
  
 <img width="1258" alt="Screenshot 2022-11-16 at 12 10 59" src="https://user-images.githubusercontent.com/118290138/202259835-0230242f-10c5-4c77-b065-9db4296e9ee5.png">
 
+### App Web
+
 Dentro de la página principal de nuestro proyecto, tendremos que agregar Firebase a una **App Web**, lo cual puede ser realizado desde la página principal del proyecto, esto con la finalidad de poder acceder a la configuración de la base de datos, ya que será esencial para etapas posteriores del proyecto. 
 <img width="1802" alt="Screenshot 2022-11-17 at 9 46 36" src="https://user-images.githubusercontent.com/118290138/202492516-bd0ec58f-8647-466f-be47-f8d24894dc35.png">
 
