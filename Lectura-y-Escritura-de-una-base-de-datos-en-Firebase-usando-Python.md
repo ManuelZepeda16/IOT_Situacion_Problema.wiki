@@ -11,10 +11,12 @@ Una vez tengamos nuestra **apiKey** y la **URL** de la base de datos, podremos m
 
 ## Escritura dentro de la base de datos
 
+Primero importamos la librería que nos permitirá acceder a la base de datos y manipular la misma por medio del sus diversas herramientas. 
 ```python 
-
 import pyrebase
-
+```
+Aquí podemos encontrar la configuración de la base de datos, es en esta sección donde debemos agregar la **apiKey** y la **URL** de nuestra base de datos. El resto de líneas no las manipulamos. 
+```python 
 config = {
 "apiKey": "AIzaSyAWJVYq8o_8DJFNpbl5CMhW28S2Ayyd8DM",
 "authDomain": "esp32-aleatorios.firebaseapp.com",
@@ -25,6 +27,10 @@ config = {
 "appId": "1:197506906640:web:160bd9370c5300a125e895",
 "measurementId": "G-GH5PT1E3Z1"
 }
+```
+
+Por otra parte es en esta sección de código donde accedemos a nuestra base de datos y creamos dentro de la misma un **bucket** llamado *users* donde estaremos agregando el contenido de las variables **data** y **data1** que corresponden al nombre y profesión de una persona. 
+```python
 #create authetication
 firebase = pyrebase.initialize_app(config)
 #accesing database in firebase
@@ -35,3 +41,11 @@ db.child("users").push(data)
 db.child("users").push(data1)
 print("Data added to real time database ")
 ```
+
+Una vez ejecutemos el programa podremos nos aparecerá un mensaje de confirmación en nuestra terminal indicándonos que la información se subió exitosamente a la base de datos. Finalmente, podremos verla reflejada dentro de nuestra base de datos de la siguiente manera en la sección de ***Realtime Database***:
+<img width="1808" alt="Screenshot 2022-11-17 at 10 18 13" src="https://user-images.githubusercontent.com/118290138/202499962-1b95c66b-837c-46f5-b249-17081132faa3.png">
+
+
+
+
+
