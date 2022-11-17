@@ -11,3 +11,27 @@ Una vez tengamos nuestra **apiKey** y la **URL** de la base de datos, podremos m
 
 ## Escritura dentro de la base de datos
 
+```python 
+
+import pyrebase
+
+config = {
+"apiKey": "AIzaSyAWJVYq8o_8DJFNpbl5CMhW28S2Ayyd8DM",
+"authDomain": "esp32-aleatorios.firebaseapp.com",
+"databaseURL": "https://proyecto1-a433f-default-rtdb.firebaseio.com",
+"projectId": "esp32-aleatorios",
+"storageBucket": "esp32-aleatorios.appspot.com",
+"messagingSenderId": "197506906640",
+"appId": "1:197506906640:web:160bd9370c5300a125e895",
+"measurementId": "G-GH5PT1E3Z1"
+}
+#create authetication
+firebase = pyrebase.initialize_app(config)
+#accesing database in firebase
+db = firebase.database()
+data = {"name":"Ignacio Altamirano"}
+data1 = {"job":"Periodista"}
+db.child("users").push(data)
+db.child("users").push(data1)
+print("Data added to real time database ")
+```
