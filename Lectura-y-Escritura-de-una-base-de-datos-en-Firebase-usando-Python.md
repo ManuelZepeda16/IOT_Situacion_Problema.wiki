@@ -1,5 +1,5 @@
 Hola
-'''python
+```python
 import pyrebase
 
 config = {
@@ -21,4 +21,4 @@ all_users = db.child("users").get()
 for users in all_users.each():
     print(users.val())
     print(users.key())
-'''
+```
