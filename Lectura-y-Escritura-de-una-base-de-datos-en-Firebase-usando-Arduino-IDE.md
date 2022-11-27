@@ -123,3 +123,109 @@ if (Firebase.RTDB.setFloat(&fbdo, "<firebase_path>", <variable>)){
       Serial.println("REASON: " + fbdo.errorReason());
     }
 ```
+
+## Lectura de Sensores
+
+### Temperatura / Humedad
+
+```C
+```
+
+### Flama
+
+```C
+```
+
+### Fuerza
+
+```C
+```
+
+### JoyStick
+
+```C
+```
+
+### Display de 7 segmentos
+
+```C
+int LEDs[] = {33,32,22,5,18,21,19};    // for ESP32 microcontroller
+
+//se declaran los arreglos que forman los dígitos
+int zero[] = {0, 1, 1, 1, 1, 1, 1};   // cero 
+int one[] = {0, 0, 0, 0, 1, 0, 1};   // uno 
+int two[] = {1, 0, 1, 1, 0, 1, 1};   // dos 
+int three[] = {1, 0, 0, 1, 1, 1, 1};   // tres 
+int four[] = {1, 1, 0, 0, 1, 0, 1};   // cuatro 
+int five[] = {1, 1, 0, 1, 1, 1, 0};   // cinco
+int six[] = {1, 1, 1, 1, 1, 1, 0};   // seis 
+int seven[] = {0, 0, 0, 0, 1, 1, 1};   // siete 
+int eight[] = {1, 1, 1, 1, 1, 1, 1}; // ocho 
+int nine[] = {1, 1, 0, 1, 1, 1, 1};   // nueve 
+int ten[] = {1, 0, 0, 0, 0, 0, 0};   // linea 
+```
+
+
+```C
+//se inicializan los pines del display como salida
+  for (int i = 0; i<7; i++) pinMode(LEDs[i], OUTPUT);
+```
+
+
+```C
+    if (Firebase.RTDB.getString(&fbdo, "test/numero")){
+      numero = fbdo.stringData();
+      numero2=numero.toInt();
+      if (numero2<=10){
+        segment_display(numero2);
+      }
+      else {
+        segment_display(10);
+      }
+      }
+```
+
+
+```C
+//función que despliega el numero
+void segment_display(unsigned char valor)
+{
+    switch(valor)
+    {
+        case 0:
+                    for (int i = 0; i<7; i++) digitalWrite(LEDs[i], zero[i]);
+                    break;
+        case 1:
+                    for (int i = 0; i<7; i++) digitalWrite(LEDs[i], one[i]);
+                    break;
+        case 2:
+                    for (int i = 0; i<7; i++) digitalWrite(LEDs[i], two[i]);
+                    break;
+        case 3:
+                    for (int i = 0; i<7; i++) digitalWrite(LEDs[i], three[i]);
+                    break;
+        case 4:
+                    for (int i = 0; i<7; i++) digitalWrite(LEDs[i], four[i]);
+                    break;
+        case 5:
+                    for (int i = 0; i<7; i++) digitalWrite(LEDs[i], five[i]);
+                    break;
+        case 6:
+                    for (int i = 0; i<7; i++) digitalWrite(LEDs[i], six[i]);
+                    break;
+        case 7:
+                    for (int i = 0; i<7; i++) digitalWrite(LEDs[i], seven[i]);
+                    break;
+        case 8:
+                    for (int i = 0; i<7; i++) digitalWrite(LEDs[i], eight[i]);
+                    break;
+        case 9:
+                    for (int i = 0; i<7; i++) digitalWrite(LEDs[i], nine[i]);
+                    break;
+        case 10:
+                    for (int i = 0; i<7; i++) digitalWrite(LEDs[i], ten[i]);
+                    break;
+
+    }
+}
+```
