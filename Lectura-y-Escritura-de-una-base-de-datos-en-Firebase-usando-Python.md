@@ -174,11 +174,14 @@ elif("Presion" == item.key()):
 <img width="1168" alt="Screenshot 2022-11-27 at 9 48 16" src="https://user-images.githubusercontent.com/118290138/204144318-4be772cf-53e1-4484-8219-4c660dcb4681.png">
 
 ### Output en caso de que número sea mayor que 9
+
 **Base de datos (antes de la actualización):**
+
 
 <img width="651" alt="Screenshot 2022-11-27 at 9 50 58" src="https://user-images.githubusercontent.com/118290138/204144433-3b3c232c-c342-4394-b77d-2a72f4721566.png">
 
 **Terminal:**
+
 
 <img width="1163" alt="Screenshot 2022-11-27 at 9 53 20" src="https://user-images.githubusercontent.com/118290138/204144518-f1dc9256-f3fd-4160-bf67-78d49466a780.png">
 
