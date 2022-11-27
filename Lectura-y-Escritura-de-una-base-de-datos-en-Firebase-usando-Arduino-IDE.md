@@ -200,6 +200,7 @@ int numero2;
       }
 ```
 
+- Para concluir, declaramos una función llamada "`segment_display()`" la cual recibe un valor char, que en base a su valor imprime en el display uno de sus posibles 10 estados, y una ves que el programa tenga el valor de la variable `numero2` podremos mandarla a esta función y si esta dentro del rango de casos va directo a ejecución, si no, quiere decir que estamos ante un numero mayor que nueve y de inmediato es mandado a el caso 10 el cual hace referencia a la "`-`". 
 
 ```C
 //función que despliega el numero
