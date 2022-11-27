@@ -1,5 +1,11 @@
 # Sensores Utilizados 
->Para este proyecto se implementaron un total de 4 sensores y un display a un ESP32 para poder realizar una recopilación de variables, así como también poder enviar y recibir datos a travez de internet por medio de los módulos wifi implementados en la placa. Para poder realizar esto, se empleo el manejo de conexiones por medio de un protoboard, junto con varios cables de corriente y resistencias.  
+>Para este proyecto se implementaron un total de 4 sensores y un display a un ESP32 para poder realizar una recopilación de variables, así como también poder enviar y recibir datos a travez de internet por medio de los módulos wifi implementados en la placa. Para poder realizar esto, se empleo el manejo de conexiones por medio de un protoboard, junto con varios cables de corriente y resistencias. 
+
+## ESP32
+
+ 
+![203906281-49532412-20fa-45e9-a85f-5545cdd4e197](https://user-images.githubusercontent.com/118298542/204162156-7c532e62-972d-4d07-8620-2a8f6c1eb542.png)
+
 
 ## Temperatura / Humedad 
 
