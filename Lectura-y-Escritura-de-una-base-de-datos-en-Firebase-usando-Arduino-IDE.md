@@ -194,20 +194,106 @@ int Fire_analog = 14;
 int Fire_digital = 12;
 ```
 
+```C  
+pinMode(Fire_digital, INPUT);
+```
+
+```C
+  //flame 
+  int firesensorAnalog = analogRead(Fire_analog);
+  int firesensorDigital = digitalRead(Fire_digital);
+
+  Serial.print("Fire Sensor: ");
+  Serial.print(firesensorAnalog);
+  Serial.print("\t");
+  Serial.print("Fire Class: ");
+  Serial.print(firesensorDigital);
+  Serial.print("\t");
+  Serial.print("\t");
+```
+
+```C
+ if (Firebase.RTDB.setFloat(&fbdo, "test/Flama", firesensorDigital)){
+      Serial.println("PASSED");
+      Serial.println("PATH: " + fbdo.dataPath());
+      Serial.println("TYPE: " + fbdo.dataType());
+    }
+    else {
+      Serial.println("FAILED");
+      Serial.println("REASON: " + fbdo.errorReason());
+    };
+```
 ### Fuerza
 
 ```C
+#define FORCE_SENSOR_PIN 36
+```
+
+```C
+float analogReading = analogRead(FORCE_SENSOR_PIN);
+```
+
+```C
+Serial.print("The force sensor value = ");
+Serial.print(analogReading); // print the raw analog reading
+
+if (analogReading < 10)       // from 0 to 9
+  Serial.println(" -> no pressure");
+else // from 800 to 1023
+  Serial.println(" -> big squeeze");
+
+delay(1000);
+```
+
+```C
+ if (Firebase.RTDB.setFloat(&fbdo, "test/Presion", analogReading)){
+      Serial.println("PASSED");
+      Serial.println("PATH: " + fbdo.dataPath());
+      Serial.println("TYPE: " + fbdo.dataType());
+    }
+    else {
+      Serial.println("FAILED");
+      Serial.println("REASON: " + fbdo.errorReason());
+    };
 ```
 
 ### JoyStick
 
 ```C
 //joystick
-int JoyStick_X = 26; // Analog Pin  X
-int JoyStick_Y = 27; // // Analog Pin  Y
-int JoyStick_button = 25; // IO Pin
+ pinMode(JoyStick_X, INPUT);
+ pinMode(JoyStick_Y, INPUT);
+ pinMode(JoyStick_button, INPUT_PULLUP);
 ```
 
+```C
+ int x, y, button;
+  x = analogRead(JoyStick_X); //  X
+  y = analogRead(JoyStick_Y); //  Y
+  button = digitalRead(JoyStick_button); // 
+  x = map(x, 0, 1023, -512, 512);
+  y = map(y, 0, 1023, 512, -512);
+    
+  Serial.print("X : ");
+  Serial.print(x, DEC);
+  Serial.print(" / Y : ");
+  Serial.print(y, DEC);
+  Serial.print(" , B : ");
+  Serial.println(button, DEC);
+  delay(100);
+```
+
+```C
+if (Firebase.RTDB.setFloat(&fbdo, "test/JoyStick_Button", button)){
+      Serial.println("PASSED");
+      Serial.println("PATH: " + fbdo.dataPath());
+      Serial.println("TYPE: " + fbdo.dataType());
+    }
+    else {
+      Serial.println("FAILED");
+      Serial.println("REASON: " + fbdo.errorReason());
+    };
+```
 ### Display de 7 segmentos
 - El objetivo de este código es poder leer un numero de la base de datos he imprimirlo en un display de 7 segmentos, teniendo en cuenta que en caso de que el numero sea mayor a 9 se imprima una "`-`". Para esto, debemos declarar cuales pines vamos a conectar dentro de un arreglo y posterior a eso debemos indicar dentro de otros arreglos que pines deben estar encendidos para poder formar un numero en el display. 
 
