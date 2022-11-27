@@ -81,6 +81,91 @@ Después de ejecutar el código, pudimos ver el contenido de nuestra base de dat
 <img width="1154" alt="Screenshot 2022-11-17 at 10 37 37" src="https://user-images.githubusercontent.com/118290138/202504431-f51732d0-21f1-4f63-bf91-f50c005e356a.png">
 
 ## Lectura y escritura del Proyecto
+En el caso de la Situación Problema. lo que buscamos con el código que se mostrará a continuación es que se imprima en nuestra terminal todas las mediciones de los sensores, así como el **numero** y **usuario** enviados desde un dispositivo móvil empleando el *App Inventor*.
+Antes de proseguir con el código, hemos de decir que si se envía un número mayor a nueve desde el *App Inventor* nuestro programa mostrara en el campo de dígito una alerta de que el numero esta fuera del rango, además actualizara el ***usuario*** dentro de la base de datos por un mensaje que dice ***numero mayor a 9***. 
+
+Similar a los códigos que se mostraron con anterioridad, lo primero que tenemos que hacer es importar la librería de ***pyrebase***, la cual nos permite interactuar con todas las herramientas de manipulación de bases de datos.
+```python
+import pyrebase
+```
+Una vez hayamos hecho lo anterior, tenemos que guardar dentro de una variable, toda la información de nuestra base de datos, incluyendo la ***apiKey*** y la ***URL*** de la misma, que pueden ser encontrados en la sección de configuración de la base de datos. 
+```python
+config = { #Configuracion de la firebase
+"apiKey" : "AIzaSyAWJVYq8o_8DJFNpbl5CMhW28S2Ayyd8DM", 
+"authDomain" : "proyecto1-a433f.firebaseapp.com",
+"databaseURL": "https://proyecto1-a433f-default-rtdb.firebaseio.com",
+"projectId" :"proyecto1-a433f",
+"storageBucket" : "proyecto1-a433f.appspot.com",
+"messagingSenderId" : "536267312725",
+"appId" : "1:536267312725:web:4ba32ddfb6e76a14658edc",
+"measurementId" :  "G-B4YEYPY2BW"
+}
+```
+Después, por medio e las herramientas que nos proporciona la librería de ***pyrebase*** tenemos que, primero inicializar los identificadores, después acceder a la base de datos con la configuración que guardamos en su respectiva variable y finalmente señalar el bucket del que se estará obteniendo la información. 
+
+```python
+firebase = pyrebase.initialize_app(config) #inicializamos con los identificadores 
+db = firebase.database() #acceso a la base de datos
+info = db.child("test").get() #entreamos al bucket donde estan guardados los elementos
+```
+De esta manera se el *ciclo for* que emplearemos para recorrer cada uno de los elementos disponibles dentro de la base de datos, lo cual puede ser delimitado mediante la función ```each()```.
+
+```python
+for item in info.each():
+```
+
+1. Para poder extraer el nombre de la etiqueta de un elemento dentro de nuestra base de datos tenemos que emplear la función ```key()```.
+2. En orden de extraer el contenido de una etiqueta en cuestión se emplea la función ```val()```.
+
+Una vez, tenemos claro el funcionamiento de las herramientas previamente mencionadas, lo primero que haremos será imprimir el usuario en nuestra terminal mediante el siguiente condicional:
+
+``` python
+ if(item.key()=="usuario"):
+        print(f'{item.key()} = {item.val()}')
+```
+Para el caso del número, tenemos que agregar más condicionales para detectar primero si el valor del número es mayor a 9 o no. En caso de que sea menor, simplemente imprimimos de manera normal el contenido de la etiqueta, pero en caso de ser mayor, lo que hacemos es actualizar el usuario por medio de la función ```update()``` como podemos ver a continuación: 
+
+``` python
+elif(item.key()=="numero"): 
+        if(int(item.val())>9):
+            db.child("test").update({"usuario":"elemento mayor a 9"}) #cambio de usuario dentro de la base de datos
+            print("Numero mayor que 9")
+        else:
+            print(f'Numero = {item.val()}')    
+```
+Una vez hecho lo anterior, seguimos iterando dentro de nuestro *bucket* e imprimiendo los calores de Temperatura y humedad con las funciones previamente mencionadas. 
+``` python 
+elif("Temperatura C" == item.key()): 
+        print(f'{item.key()} = {item.val()}°C')
+    elif("TemperaturaF" == item.key()):
+        print(f'{item.key()} = {item.val()}°F')
+    elif("humedad" == item.key()): 
+        print(f'{item.key()} = {item.val()}')
+```
+
+Por otro lado, taráramos los valores de **Flama** y **JoyStick_Button** como valores *booleanos*, ya que su lectura solo varía entre 1 y 0. 
+``` python
+elif("Flama" == item.key()): 
+        if(item.val()==False):
+            print("No hay presencia de flama")
+        else:
+            print("Hay presencia de flama")
+
+    elif("JoyStick_Button" == item.key()): 
+        if(item.val()==False):
+            print("Estas presionando el boton")
+        else:
+            print("No estas presionando el boton")
+```
+Finalmente, imprimimos nuestra última lectura que corresponde a presión.
+``` python
+elif("Presion" == item.key()):  
+        print(f'{item.key()} = {item.val()}')
+```
+
+
+
+
 
 
 
