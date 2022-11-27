@@ -79,6 +79,8 @@ for users in all_users.each():
 Después de ejecutar el código, pudimos ver el contenido de nuestra base de datos en terminal como se muestra a continuación:
 <img width="1154" alt="Screenshot 2022-11-17 at 10 37 37" src="https://user-images.githubusercontent.com/118290138/202504431-f51732d0-21f1-4f63-bf91-f50c005e356a.png">
 
+### Lectura de las mediciones de los sensores
+
 
 
 
