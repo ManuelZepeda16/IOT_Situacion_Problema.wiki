@@ -24,6 +24,12 @@
 
 <img width="739" alt="Captura de pantalla 2022-11-27 a la(s) 11 42 30 a m" src="https://user-images.githubusercontent.com/118298542/204151158-2e8a124f-bfd4-4446-966c-984669297a5e.png">
 
+## Implementación 
+Una vez que la aplicación esta completa procederemos a descargarla dentro de nuestro dispositivo móvil, para esto el primer paso es dirigirse a la play store en nuestro dispositivo y descargar la aplicación "AppInventor", luego dar click sobre el botón "**Escanear código Qr**". Finalmente en la computadora, daremos click sobre la opción "_connect_" y luego sobre "_AI companion_" para poder generar un código Qr y vincular la app al dispositivo móvil.
+>NOTA: El software no corre de forma correcta en IOS por lo que es necesario un dispositivo android   
+
+<img width="1225" alt="Captura de pantalla 2022-11-27 a la(s) 12 13 52 p m" src="https://user-images.githubusercontent.com/118298542/204152533-c82d7e88-52f4-4fdc-99f2-b2504064baf6.png">
+
 
 
 
