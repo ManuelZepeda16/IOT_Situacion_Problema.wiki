@@ -1,7 +1,7 @@
 # Creación de la App
 >En este apartado veremos de forma detalla el proceso para poder llevar a cabo la creación de una app móvil capaz de recuperar los elementos almacenados dentro de nuestra [firebase](https://github.com/ManuelZepeda16/IOT_Situacion_Problema/wiki/Creación-de-una-base-de-datos-en-Firebase) para ser mostrados en pantalla, ademas de mandar un numero y un usuario que se almacenaran en la base de datos. Para esto, utilizaremos la herramienta [App inventor](https://www.google.com/url?sa=t&rct=j&q=&esrc=s&source=web&cd=&cad=rja&uact=8&ved=2ahUKEwiVrPGxzc77AhWIMEQIHSqsBccQFnoECAsQAQ&url=https%3A%2F%2Fappinventor.mit.edu%2F&usg=AOvVaw0OWaO6IzMS5fQkleZYWUlm), una web-app desarrollada por el MIT la cual facilita la creación de apps móviles implementando una _gui_ para el desarrollo del _front-end_ y un sistema de _bloques_ para el desarrollo del _back-end_.
 
-## Implementación del Front-end
+## Front-end
 - El primer paso sera visitar la pagina oficial de App inventor y registrarse en ella dando click en el botón **_Create Apps!_**.
 
 <img width="1196" alt="Captura de pantalla 2022-11-27 a la(s) 9 14 42 a m" src="https://user-images.githubusercontent.com/118298542/204142765-bbc65a11-1ce5-49c1-9cdb-f5e0ff3440d0.png">
@@ -15,7 +15,7 @@
  
 <img width="1220" alt="Captura de pantalla 2022-11-27 a la(s) 9 48 46 a m" src="https://user-images.githubusercontent.com/118298542/204144469-28bbacda-be65-49b3-839c-99c510305aa9.png">
 
-## Implementación del Back-end
+## Back-end
 - Para comenzar con el back-end es necesario que se implemente el modulo "_FirebaseDB_" el cual habilita la comunicación entre la app y la base de datos. Una vez implementando, en el apartado de "_properties_" podremos ingresar la _key_ y el _url_ de nuestra base de datos, ademas de indicarle el bucket con el cual vamos a estar trabajado.
 
 <img width="1220" alt="Captura de pantalla 2022-11-27 a la(s) 10 42 49 a m" src="https://user-images.githubusercontent.com/118298542/204148600-32de2049-104e-421a-bad4-b1b701ebbc53.png">
