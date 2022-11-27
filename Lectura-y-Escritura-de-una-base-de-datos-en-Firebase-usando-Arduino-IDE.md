@@ -78,6 +78,48 @@ void setup() {
 
 // Insert RTDB URLefine the RTDB URL */
 #define DATABASE_URL "https://**********.firebaseio.com"
+
+//Define Firebase Data object
+FirebaseData fbdo;
+FirebaseAuth auth;
+FirebaseConfig config;
 ```
 
+- Posterior a esto, utilizando las variables previamente definidas, procedemos a realizar la configuración de la base de datos e inicializar una conexión mediante wifi utilizando la _key_ y el _URL_. 
+```C
+    ///* Assign the api key (required) */
+  config.api_key = API_KEY;
+
+  /* Assign the RTDB URL (required) */
+  config.database_url = DATABASE_URL;
+
+  /* Sign up */
+  if (Firebase.signUp(&config, &auth, "", "")){
+    Serial.println("ok");
+    signupOK = true;
+  }
+  else{
+    Serial.printf("%s\n", config.signer.signupError.message.c_str());
+  }
+
+  /* Assign the callback function for the long running token generation task */
+  config.token_status_callback = tokenStatusCallback; //see addons/TokenHelper.h
+
+  Firebase.begin(&config, &auth);
+  Firebase.reconnectWiFi(true);
+``` 
+
 ## Envió de Datos a Firebase
+- Una vez habiendo establecido una conexión con nuestra firebase ya podemos escribir valores hacia esta, pero para hacer esto es necesario definir el nombre de lo que vamos a mandar y a donde lo vamos a mandar. Como podemos observar en el código, debemos especificar la ruta del tag donde queremos escribir la información obtenida de los sensores y debemos indicar la variable de donde se va a obtener la información para escribirla en la base de datos. 
+>NOTA: es necesario almacenar las lecturas de los sensores dentro de una variable para poder escribir la información a la base de datos
+```C
+if (Firebase.RTDB.setFloat(&fbdo, "<firebase_path>", <variable>)){
+      Serial.println("PASSED");
+      Serial.println("PATH: " + fbdo.dataPath());
+      Serial.println("TYPE: " + fbdo.dataType());
+    }
+    else {
+      Serial.println("FAILED");
+      Serial.println("REASON: " + fbdo.errorReason());
+    }
+```
