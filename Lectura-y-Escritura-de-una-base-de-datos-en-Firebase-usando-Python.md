@@ -163,6 +163,29 @@ elif("Presion" == item.key()):
         print(f'{item.key()} = {item.val()}')
 ```
 
+### Output en caso de que el número sea menor a 9
+
+**Base de datos:**
+
+<img width="512" alt="Screenshot 2022-11-27 at 9 49 50" src="https://user-images.githubusercontent.com/118290138/204144362-b474c095-d861-44ed-95b9-a4f0a82a5e18.png">
+
+**Terminal:**
+
+<img width="1168" alt="Screenshot 2022-11-27 at 9 48 16" src="https://user-images.githubusercontent.com/118290138/204144318-4be772cf-53e1-4484-8219-4c660dcb4681.png">
+
+### Output en caso de que número sea mayor que 9
+**Base de datos (antes de la actualización):**
+
+<img width="651" alt="Screenshot 2022-11-27 at 9 50 58" src="https://user-images.githubusercontent.com/118290138/204144433-3b3c232c-c342-4394-b77d-2a72f4721566.png">
+
+**Terminal:**
+
+<img width="1163" alt="Screenshot 2022-11-27 at 9 53 20" src="https://user-images.githubusercontent.com/118290138/204144518-f1dc9256-f3fd-4160-bf67-78d49466a780.png">
+
+**Base de datos (después de la actualización):**
+
+
+<img width="549" alt="Screenshot 2022-11-27 at 9 54 39" src="https://user-images.githubusercontent.com/118290138/204144563-e950ec08-081f-4c83-b5ea-3feef6bede27.png">
 
 
 
