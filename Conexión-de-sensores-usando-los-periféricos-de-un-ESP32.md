@@ -15,7 +15,7 @@
 ![D_NQ_NP_940831-MLM43547847881_092020-O](https://user-images.githubusercontent.com/118298542/204153468-a91ad64c-dc5b-4812-bfe5-2157b8c1baf4.jpg)
 
 
-##JoyStick
+## JoyStick
 
 ![D_NQ_NP_2X_835750-MLM45685787474_042021-F](https://user-images.githubusercontent.com/118298542/204153517-fc1a7408-5f4a-4b5f-9caa-6d94d03f89b6.jpg)
 
