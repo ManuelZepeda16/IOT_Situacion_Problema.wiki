@@ -13,7 +13,6 @@
 #include "Arduino.h"
 #include "addons/RTDBHelper.h"
 #include <String.h>
-#include "DHT.h"
 ```
 
 - Una vez habiendo habilitado los módulos wifi ahora podemos conectarnos a nuestra red definiendo unas variables en las que especificaremos la red en la cual deseamos conectarnos, nuestra identidad y nuestra contraseña. 
@@ -129,11 +128,18 @@ if (Firebase.RTDB.setFloat(&fbdo, "<firebase_path>", <variable>)){
 ### Temperatura / Humedad
 
 ```C
+//Temperatura-Humedad
+#include "DHT.h"
+#define DHTPIN 4
+#define DHTTYPE DHT11
 ```
 
 ### Flama
 
 ```C
+//flama     
+int Fire_analog = 14;    
+int Fire_digital = 12;
 ```
 
 ### Fuerza
@@ -144,9 +150,14 @@ if (Firebase.RTDB.setFloat(&fbdo, "<firebase_path>", <variable>)){
 ### JoyStick
 
 ```C
+//joystick
+int JoyStick_X = 26; // Analog Pin  X
+int JoyStick_Y = 27; // // Analog Pin  Y
+int JoyStick_button = 25; // IO Pin
 ```
 
 ### Display de 7 segmentos
+- El objetivo de este código es poder leer un numero de la base de datos he imprimirlo en un display de 7 segmentos, teniendo en cuenta que en caso de que el numero sea mayor a 9 se imprima una "`-`". Para esto, debemos declarar cuales pines vamos a conectar dentro de un arreglo y posterior a eso debemos indicar dentro de otros arreglos que pines deben estar encendidos para poder formar un numero en el display. 
 
 ```C
 int LEDs[] = {33,32,22,5,18,21,19};    // for ESP32 microcontroller
@@ -165,14 +176,18 @@ int nine[] = {1, 1, 0, 1, 1, 1, 1};   // nueve
 int ten[] = {1, 0, 0, 0, 0, 0, 0};   // linea 
 ```
 
+- Luego de indicar cuales pines ocuparemos y en que secuencia deben encenderse para formar un numero, debemos inicializar el display dentro de la función "`setup()`" para indicar que queremos recibir la salida en el display.
 
 ```C
 //se inicializan los pines del display como salida
   for (int i = 0; i<7; i++) pinMode(LEDs[i], OUTPUT);
 ```
 
+- Ahora, tenemos que recuperar el elemento contenido dentro del tag "_numero_" en el bucket "_test_", para realizar esto empleamos un código muy similar al utilizado al momento de [Escribir en la base de datos](https://github.com/ManuelZepeda16/IOT_Situacion_Problema/wiki/Lectura-y-Escritura-de-una-base-de-datos-en-Firebase-usando-Arduino-IDE#envió-de-datos-a-firebase) pero ahora empleamos un `getString` para leer el contenido del bucket y guardarlo dentro de nuestra variable `numero`, finalmente convertimos el string recibido a un "_int_" con la función `toInt()` y lo guardamos dentro de la variable `numero2` para poder trabajar con ella.
 
 ```C
+String numero;
+int numero2;
     if (Firebase.RTDB.getString(&fbdo, "test/numero")){
       numero = fbdo.stringData();
       numero2=numero.toInt();
@@ -228,4 +243,12 @@ void segment_display(unsigned char valor)
 
     }
 }
+
+if (numero2<=10){
+        segment_display(numero2);
+      }
+      else {
+        segment_display(10);
+      }
+      }
 ```
