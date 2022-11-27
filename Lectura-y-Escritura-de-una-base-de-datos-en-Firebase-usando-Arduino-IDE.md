@@ -82,27 +82,6 @@ void setup() {
 FirebaseData fbdo;
 FirebaseAuth auth;
 FirebaseConfig config;
-
-//* Assign the api key (required) */
-config.api_key = API_KEY;
-
-/* Assign the RTDB URL (required) */
-config.database_url = DATABASE_URL;
-
-/* Sign up */
-if (Firebase.signUp(&config, &auth, "", "")){
-  Serial.println("ok");
-  signupOK = true;
-}
-else{
-  Serial.printf("%s\n", config.signer.signupError.message.c_str());
-}
-
-/* Assign the callback function for the long running token generation task */
-config.token_status_callback = tokenStatusCallback; //see addons/TokenHelper.h
-
-Firebase.begin(&config, &auth);
-Firebase.reconnectWiFi(true);
 ```
 
 - Posterior a esto, utilizando las variables previamente definidas, procedemos a realizar la configuración de la base de datos e inicializar una conexión mediante wifi utilizando la _key_ y el _URL_. 
