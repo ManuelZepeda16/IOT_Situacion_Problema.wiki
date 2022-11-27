@@ -1,4 +1,5 @@
 # Sensores Utilizados 
+>Para este proyecto se implementaron un total de 4 sensores y un display a un ESP32 para poder realizar una recopilación de variables, así como también poder enviar y recibir datos a travez de internet por medio de los módulos wifi implementados en la placa. Para poder realizar esto, se empleo el manejo de conexiones por medio de un protoboard, junto con varios cables de corriente y resistencias.  
 
 ## Temperatura / Humedad 
 
