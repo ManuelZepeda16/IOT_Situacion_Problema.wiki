@@ -27,45 +27,32 @@ const char* ssid = "Tec";
 - Finalmente utilizamos los métodos provenientes de la librería "`esp_wpa2.h`" dentro de la función "`setup()`" para ingresar a la red definida en la variable `ssid` junto con los parámetros `EAP_IDENTITY` Y `EAP_PASSWORD` debido a que la red empleada requiere de una identidad y contraseña que fueron previamente definidas en el paso anterior.
 
 ```C
-void setup() {
-    Serial.begin(115200);
-    delay(10);
-    Serial.println(F("DHTxx test!"));
+// WPA2 enterprise magic starts here
+WiFi.disconnect(true);
+WiFi.mode(WIFI_STA);   //init wifi mode
+//esp_wifi_set_mac(ESP_IF_WIFI_STA, &masterCustomMac[0]);
+Serial.print("MAC >> ");
+Serial.println(WiFi.macAddress());
+Serial.printf("Connecting to WiFi: %s ", ssid);
+//esp_wifi_sta_wpa2_ent_set_ca_cert((uint8_t *)incommon_ca, strlen(incommon_ca) + 1);
+esp_wifi_sta_wpa2_ent_set_identity((uint8_t *)EAP_IDENTITY, strlen(EAP_IDENTITY));  
+esp_wifi_sta_wpa2_ent_set_username((uint8_t *)EAP_IDENTITY, strlen(EAP_IDENTITY)); 
+esp_wifi_sta_wpa2_ent_set_password((uint8_t *)EAP_PASSWORD, strlen(EAP_PASSWORD)); 
+//esp_wifi_sta_wpa2_ent_enable(&configW);
+esp_wifi_sta_wpa2_ent_enable();
+// WPA2 enterprise magic ends here
 
-    dht.begin();
-
-    Serial.println();
-    Serial.print("Connecting to ");
-    Serial.println(ssid);
-
-    // WPA2 enterprise magic starts here
-    WiFi.disconnect(true);
-    WiFi.mode(WIFI_STA);   //init wifi mode
-  //esp_wifi_set_mac(ESP_IF_WIFI_STA, &masterCustomMac[0]);
-  Serial.print("MAC >> ");
-  Serial.println(WiFi.macAddress());
-  Serial.printf("Connecting to WiFi: %s ", ssid);
-  //esp_wifi_sta_wpa2_ent_set_ca_cert((uint8_t *)incommon_ca, strlen(incommon_ca) + 1);
-  esp_wifi_sta_wpa2_ent_set_identity((uint8_t *)EAP_IDENTITY, strlen(EAP_IDENTITY));  
-  esp_wifi_sta_wpa2_ent_set_username((uint8_t *)EAP_IDENTITY, strlen(EAP_IDENTITY)); 
-  esp_wifi_sta_wpa2_ent_set_password((uint8_t *)EAP_PASSWORD, strlen(EAP_PASSWORD)); 
-  //esp_wifi_sta_wpa2_ent_enable(&configW);
-  esp_wifi_sta_wpa2_ent_enable();
-    // WPA2 enterprise magic ends here
-
-
-    WiFi.begin(ssid); 
+WiFi.begin(ssid); 
   
+while (WiFi.status() != WL_CONNECTED) {
+   delay(100);
+   Serial.print(".");
+}
 
-    while (WiFi.status() != WL_CONNECTED) {
-        delay(100);
-        Serial.print(".");
-    }
-
-    Serial.println("");
-    Serial.println("WiFi connected");
-    Serial.println("IP address: ");
-    Serial.println(WiFi.localIP());
+Serial.println("");
+Serial.println("WiFi connected");
+Serial.println("IP address: ");
+Serial.println(WiFi.localIP());
 ```
 
 ## Conexión con Firebase
@@ -84,7 +71,7 @@ FirebaseAuth auth;
 FirebaseConfig config;
 ```
 
-- Posterior a esto, utilizando las variables previamente definidas, procedemos a realizar la configuración de la base de datos e inicializar una conexión mediante wifi utilizando la _key_ y el _URL_. 
+- Posterior a esto, utilizando las variables previamente definidas, procedemos a realizar la configuración de la base de datos e inicializar una conexión mediante wifi utilizando la _key_ y el _URL_ dentro de la función "`setup()`". 
 ```C
     ///* Assign the api key (required) */
   config.api_key = API_KEY;
@@ -126,12 +113,77 @@ if (Firebase.RTDB.setFloat(&fbdo, "<firebase_path>", <variable>)){
 ## Lectura de Sensores
 
 ### Temperatura / Humedad
-
+- El primer paso es definir en el código los pines con los que el sensor se conecta al ESP32.
 ```C
 //Temperatura-Humedad
 #include "DHT.h"
 #define DHTPIN 4
 #define DHTTYPE DHT11
+```
+
+- Se inicializa la función del sensor.
+```C
+DHT dht(DHTPIN, DHTTYPE);
+```
+
+- Luego agregamos la función `dht` a la función "`setup()` para indicarle al sensor que se encienda.
+```C
+dht.begin();
+Serial.println();
+Serial.print("Connecting to ");
+Serial.println(ssid);
+```
+
+- Una vez el sensor este encendido procedemos a pedirle lecturas y almacenarlas dentro de las variables, `h`, `t`, `f`, `hif` y `hic` para poder trabajar con los datos recopilados por el sensor.
+```C
+//Read data from the humidity temperature sensor
+float h = dht.readHumidity();
+// Read temperature as Celsius (the default)
+float t = dht.readTemperature();
+// Read temperature as Fahrenheit (isFahrenheit = true)
+
+float f = dht.readTemperature(true);
+// Compute heat index in Fahrenheit (the default)
+float hif = dht.computeHeatIndex(f, h);
+// Compute heat index in Celsius (isFahreheit = false)
+float hic = dht.computeHeatIndex(t, h, false);
+```
+
+- Finalmente, empleando el código de [Escritura](https://github.com/ManuelZepeda16/IOT_Situacion_Problema/wiki/Lectura-y-Escritura-de-una-base-de-datos-en-Firebase-usando-Arduino-IDE#envió-de-datos-a-firebase) mandamos a la base de datos las lecturas recogidas por el sensor.
+```C
+// Write an Int number on the database
+    if (Firebase.RTDB.setFloat(&fbdo, "test/humedad", h)){
+      Serial.println("PASSED");
+      Serial.println("PATH: " + fbdo.dataPath());
+      Serial.println("TYPE: " + fbdo.dataType());
+    }
+    else {
+      Serial.println("FAILED");
+      Serial.println("REASON: " + fbdo.errorReason());
+    }
+    //count++;
+
+    // Write an Float number on the database path test/float
+    if (Firebase.RTDB.setFloat(&fbdo, "test/Temperatura C",hic )){
+      Serial.println("PASSED");
+      Serial.println("PATH: " + fbdo.dataPath());
+      Serial.println("TYPE: " + fbdo.dataType());
+    }
+    else {
+      Serial.println("FAILED");
+      Serial.println("REASON: " + fbdo.errorReason());
+    }
+    //////////////
+    if (Firebase.RTDB.setFloat(&fbdo, "test/TemperaturaF", hif)){
+      Serial.println("PASSED");
+      Serial.println("PATH: " + fbdo.dataPath());
+      Serial.println("TYPE: " + fbdo.dataType());
+    }
+    else {
+      Serial.println("FAILED");
+      Serial.println("REASON: " + fbdo.errorReason());
+
+    }
 ```
 
 ### Flama
