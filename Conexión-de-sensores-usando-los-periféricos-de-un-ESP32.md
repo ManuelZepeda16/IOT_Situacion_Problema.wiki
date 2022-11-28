@@ -42,5 +42,17 @@
 
 # Conexiones
 
+> Vista de las conexiones sin recibir corriente. 
+
 ![IMG_0376](https://user-images.githubusercontent.com/118298542/204153692-1d101198-bcec-4281-b9d9-9fb64200f490.jpg)
+
+> Vista de las conexiones después de recibir corriente. 
+
+
+![WhatsApp Image 2022-11-28 at 11 51 38 AM](https://user-images.githubusercontent.com/118290138/204347211-da21a1d4-a5bf-4d57-82c7-2732a0a777be.jpeg)
+
+> Perspectivas del dispositivo. 
+![WhatsApp Image 2022-11-28 at 11 51 38 AM (3)](https://user-images.githubusercontent.com/118290138/204347318-aa8abc7d-feb6-444e-8fa6-77eb4e07bdf7.jpeg)
+
+![WhatsApp Image 2022-11-28 at 11 51 38 AM (1)](https://user-images.githubusercontent.com/118290138/204347392-832216bb-972a-4649-b587-030d341582ef.jpeg)
 
