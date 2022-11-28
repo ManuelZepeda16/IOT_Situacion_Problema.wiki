@@ -30,6 +30,10 @@ Una vez que la aplicación esta completa procederemos a descargarla dentro de nu
 
 <img width="1225" alt="Captura de pantalla 2022-11-27 a la(s) 12 13 52 p m" src="https://user-images.githubusercontent.com/118298542/204152533-c82d7e88-52f4-4fdc-99f2-b2504064baf6.png">
 
+## Resultados
+![IMG_0386](https://user-images.githubusercontent.com/118298542/204359869-e92fa09b-5999-4f10-ac89-eb8841e4ffa2.jpg)
+
+![IMG_0385](https://user-images.githubusercontent.com/118298542/204359766-39120c7b-0bc7-4f67-9fef-cf354f2ca8ef.jpg)
 
 
 
