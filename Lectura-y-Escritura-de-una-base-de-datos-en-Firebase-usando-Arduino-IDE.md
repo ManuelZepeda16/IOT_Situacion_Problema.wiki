@@ -205,6 +205,8 @@ float hic = dht.computeHeatIndex(t, h, false);
 ```
 
 ### Flama
+- Primero debemos definir en el código que pines realizan la confección entre el sensor y es ESP32.
+>NOTA: el sensor requiere de 2 pines de conexión por que arroja dos entradas, una digital y otra analógica 
 
 ```C
 //flama     
@@ -212,10 +214,13 @@ int Fire_analog = 14;
 int Fire_digital = 12;
 ```
 
+- Dentro de la función "`setup()`" inicializamos el sensor indicando que pin es con el que estaremos trabajando.
+>NOTA: debido a que únicamente nos interesan las lecturas digitales solo nos enfocaremos en la variable `Fire_Digital`
 ```C  
 pinMode(Fire_digital, INPUT);
 ```
 
+- Una vez inicializado el sensor, debemos indicarle que realize lecturas y que las almacene dentro de las variables `firesensorAnalog` y `firesensorDigital` para poder hacer uso de los valores recogidos por el sensor más adelante. Ademas, indicamos salidas en terminal para checar de forma local los valore que arroja el sensor.
 ```C
   //flame 
   int firesensorAnalog = analogRead(Fire_analog);
@@ -230,6 +235,7 @@ pinMode(Fire_digital, INPUT);
   Serial.print("\t");
 ```
 
+- Finalmente, haciendo uso de las variable previamente definidas, mandamos las lecturas del sensor a la base de datos empleando el código para [escribir](https://github.com/ManuelZepeda16/IOT_Situacion_Problema/wiki/Lectura-y-Escritura-de-una-base-de-datos-en-Firebase-usando-Arduino-IDE#envió-de-datos-a-firebase).
 ```C
  if (Firebase.RTDB.setFloat(&fbdo, "test/Flama", firesensorDigital)){
       Serial.println("PASSED");
@@ -242,15 +248,19 @@ pinMode(Fire_digital, INPUT);
     };
 ```
 ### Fuerza
-
+- Definimos en código el pin que conecta el sensor con el ESP32.
 ```C
 #define FORCE_SENSOR_PIN 36
 ```
+
+- Una vez definido el canal de comunicación entre el sensor y la placa podemos proceder a realizar una lectura, dicha lectura pasara a ser almacenada en una variable para poder ser utilizada posteriormente.
 
 ```C
 float analogReading = analogRead(FORCE_SENSOR_PIN);
 ```
 
+- En esta parte del código mandamos las lecturas a la terminar para checar los valores de forma local.
+>NOTA: el delay otorga un tiempo entre cada ejecución para poder analizar las lecturas del sensor
 ```C
 Serial.print("The force sensor value = ");
 Serial.print(analogReading); // print the raw analog reading
@@ -263,6 +273,8 @@ else // from 800 to 1023
 delay(1000);
 ```
 
+- Una vez teniendo las lecturas dentro de nuestra variable, podemos proceder a mandar las lecturas a nuestra base de datos empleando el método de [escritura](https://github.com/ManuelZepeda16/IOT_Situacion_Problema/wiki/Lectura-y-Escritura-de-una-base-de-datos-en-Firebase-usando-Arduino-IDE#envió-de-datos-a-firebase).
+ 
 ```C
  if (Firebase.RTDB.setFloat(&fbdo, "test/Presion", analogReading)){
       Serial.println("PASSED");
@@ -276,7 +288,17 @@ delay(1000);
 ```
 
 ### JoyStick
+- Primero tenemos que establecer en el código, cuales son los pines que forman la conexión entre el sensor y el ESP32.
 
+```C
+//joystick
+int JoyStick_X = 26; // Analog Pin  X
+int JoyStick_Y = 27; // // Analog Pin  Y
+int JoyStick_button = 25; // IO Pin
+
+```
+
+- Dentro de la función "`setup()`" inicializamos el sensor habilitando los pines previamente definidos.
 ```C
 //joystick
  pinMode(JoyStick_X, INPUT);
@@ -284,6 +306,8 @@ delay(1000);
  pinMode(JoyStick_button, INPUT_PULLUP);
 ```
 
+- Declaramos las variables que almacenaran las lecturas del sensor y mandamos su impresión a terminal para crear los resultados de manera local
+>NOTA: En este proyecto la única lectura relevante el la del botón
 ```C
  int x, y, button;
   x = analogRead(JoyStick_X); //  X
@@ -301,6 +325,7 @@ delay(1000);
   delay(100);
 ```
 
+- Una ves que tenemos las lectura guardadas dentro de las variables podemos mandar las lecturas a nuestra base de datos empleando el código para [escribir](https://github.com/ManuelZepeda16/IOT_Situacion_Problema/wiki/Lectura-y-Escritura-de-una-base-de-datos-en-Firebase-usando-Arduino-IDE#envió-de-datos-a-firebase) en ella.
 ```C
 if (Firebase.RTDB.setFloat(&fbdo, "test/JoyStick_Button", button)){
       Serial.println("PASSED");
