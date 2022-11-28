@@ -11,6 +11,7 @@ https://raw.githubusercontent.com/espressif/arduino-esp32/gh-pages/package_esp32
 -De igual manera se debe de especificar la placa y el puerto que se usará, en este caso el puerto dependerá de donde se conecte o incluso la computadora detectará el puerto en el caso de Apple, la Mac con Chip M1 en adelante detecta el puerto y solo debes de especificar en la sección de "board" la nuestra, la cual es la "FIreBeetle ESP-32"
 <img width="585" alt="Captura de pantalla 2022-11-27 a la(s) 17 56 55" src="https://user-images.githubusercontent.com/88722326/204166705-368c9366-6d57-49cb-9665-3741c19084d7.png">
 Para la búsqueda de las librerías a descargar, deberás de ir en la parte izquierda del IDE en la sección de librerías y buscarlas en el espacio de búsqueda ubicado en la parte superior, ahi deberemos de buscar las librerías correspondientes.
+
 <img width="274" alt="Captura de pantalla 2022-11-27 a la(s) 18 02 27" src="https://user-images.githubusercontent.com/88722326/204167012-10702638-65ad-4e08-ab02-037bc1fe0101.png">
 
 Librerias a utilizar:
