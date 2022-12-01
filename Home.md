@@ -1,1 +1,1 @@
-Welcome to the IOT_Situacion_Problema wiki!
+Accede a las demás páginas para ver el desarrollo del proyecto
